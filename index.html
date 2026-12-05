@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAYTONA - Online Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-strip">FREE SHIPPING ON ORDERS ABOVE &#8377;999</div>
+
+  <header>
+    <div class="logo">DAYTONA</div>
+    <nav>
+      <a href="#categories">CATEGORIES</a>
+      <a href="#shop">SHOP</a>
+      <a href="#footer">CONTACT</a>
+    </nav>
+    <button class="bag-btn" onclick="openCart()">BAG (<span id="bagCount">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="small">NEW SEASON DROP</p>
+      <h1>BOLD IS<br>THE ONLY WAY</h1>
+      <a href="#shop" class="btn">SHOP NOW</a>
+    </div>
+  </section>
+
+  <section class="categories" id="categories">
+    <div class="cat">
+      <img src="images/p-tee.jpg" alt="Tshirts">
+      <h3>TSHIRTS</h3>
+    </div>
+    <div class="cat">
+      <img src="images/p-cargo.jpg" alt="Cargos">
+      <h3>CARGOS</h3>
+    </div>
+    <div class="cat">
+      <img src="images/p-sneaker.jpg" alt="Sneakers">
+      <h3>SNEAKERS</h3>
+    </div>
+    <div class="cat">
+      <img src="images/p-shirt.jpg" alt="Shirts">
+      <h3>SHIRTS</h3>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <h2 class="section-title">SHOP ALL</h2>
+    <div class="grid">
+
+      <div class="card">
+        <img src="images/p-tee.jpg" alt="Graphic Tee">
+        <h3>Graphic Tee</h3>
+        <p class="price">&#8377;699 <span class="mrp">&#8377;1299</span> <span class="off">46% OFF</span></p>
+        <button onclick="addToCart('Graphic Tee', 699)">ADD TO BAG</button>
+      </div>
+
+      <div class="card">
+        <img src="images/p-cargo.jpg" alt="Baggy Cargo">
+        <h3>Baggy Cargo</h3>
+        <p class="price">&#8377;1799 <span class="mrp">&#8377;2999</span> <span class="off">40% OFF</span></p>
+        <button onclick="addToCart('Baggy Cargo', 1799)">ADD TO BAG</button>
+      </div>
+
+      <div class="card">
+        <img src="images/p-hoodie.jpg" alt="Oversized Hoodie">
+        <h3>Oversized Hoodie</h3>
+        <p class="price">&#8377;1499 <span class="mrp">&#8377;2499</span> <span class="off">40% OFF</span></p>
+        <button onclick="addToCart('Oversized Hoodie', 1499)">ADD TO BAG</button>
+      </div>
+
+      <div class="card">
+        <img src="images/p-denim.jpg" alt="Straight Denim">
+        <h3>Straight Denim</h3>
+        <p class="price">&#8377;1899 <span class="mrp">&#8377;3199</span> <span class="off">41% OFF</span></p>
+        <button onclick="addToCart('Straight Denim', 1899)">ADD TO BAG</button>
+      </div>
+
+      <div class="card">
+        <img src="images/p-sneaker.jpg" alt="Street Sneakers">
+        <h3>Street Sneakers</h3>
+        <p class="price">&#8377;2499 <span class="mrp">&#8377;3999</span> <span class="off">38% OFF</span></p>
+        <button onclick="addToCart('Street Sneakers', 2499)">ADD TO BAG</button>
+      </div>
+
+      <div class="card">
+        <img src="images/p-polo.jpg" alt="Striped Polo">
+        <h3>Striped Polo</h3>
+        <p class="price">&#8377;899 <span class="mrp">&#8377;1699</span> <span class="off">47% OFF</span></p>
+        <button onclick="addToCart('Striped Polo', 899)">ADD TO BAG</button>
+      </div>
+
+      <div class="card">
+        <img src="images/p-shirt.jpg" alt="Check Shirt">
+        <h3>Check Shirt</h3>
+        <p class="price">&#8377;1299 <span class="mrp">&#8377;2299</span> <span class="off">43% OFF</span></p>
+        <button onclick="addToCart('Check Shirt', 1299)">ADD TO BAG</button>
+      </div>
+
+      <div class="card">
+        <img src="images/p-slider.jpg" alt="Sliders">
+        <h3>Sliders</h3>
+        <p class="price">&#8377;599 <span class="mrp">&#8377;999</span> <span class="off">40% OFF</span></p>
+        <button onclick="addToCart('Sliders', 599)">ADD TO BAG</button>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-head">
+      <h3>YOUR BAG</h3>
+      <button onclick="closeCart()">X</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="coupon">
+      <input type="text" id="couponInput" placeholder="Coupon code">
+      <button onclick="applyCoupon()">APPLY</button>
+    </div>
+    <p id="couponMsg"></p>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">&#8377;0</span>
+    </div>
+
+    <button class="checkout-btn" onclick="placeOrder()">PLACE ORDER</button>
+  </div>
+
+  <footer id="footer">
+    <h3>WROGN</h3>
+    <p>College project demo store. No real payments are taken.</p>
+    <p>Made with HTML, CSS and JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
